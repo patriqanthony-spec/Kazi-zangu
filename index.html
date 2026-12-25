@@ -1,1 +1,41 @@
 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kazi Zangu</title>
+<h2>Kazi Zangu</h2>
+<input id="kazi" placeholder="Andika kazi">
+<button onclick="ongeza()">Ongeza</button>
+<ul id="orodha"></ul>
+<script>
+let zote = JSON.parse(localStorage.getItem("kazi") || "[]");
+zote.forEach(onyesha);
+
+function hifadhi() {
+  localStorage.setItem("kazi", JSON.stringify(zote));
+}
+
+function onyesha(maandishi) {
+  let li = document.createElement("li");
+  li.textContent = maandishi + " ";
+
+  let futa = document.createElement("button");
+  futa.textContent = "Futa";
+  futa.onclick = function () {
+    let nafasi = Array.from(orodha.children).indexOf(li);
+    zote.splice(nafasi, 1);
+    hifadhi();
+    li.remove();
+  };
+
+  li.appendChild(futa);
+  orodha.appendChild(li);
+}
+
+function ongeza() {
+  if (kazi.value.trim() === "") return;
+  zote.push(kazi.value);
+  hifadhi();
+  onyesha(kazi.value);
+  kazi.value = "";
+}
+</script
